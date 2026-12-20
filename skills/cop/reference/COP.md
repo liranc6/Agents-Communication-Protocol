@@ -45,6 +45,7 @@ Principle: compression scales w/ shared context; cost unit = tokens. Unlisted ca
 ## Glossary
 - <project root>/.cop/shorthand.md, `T=exp` entries; link it from the project's agent-instructions file (CLAUDE.local.md `@.cop/shorthand.md`, AGENTS.md, ...); create both on first add.
 - Add if >=3 uses in session, expansion >=3 tokens, unambiguous in project. Cap 30; prune unused. No ad-hoc abbrev outside COP/glossary.
+- Scope split: this file = project-scoped terms only. Cross-session global shorthand (mined recurring phrases) lives in SKILL.md `## Global shorthand`, uncapped.
 
 ## Densify existing text
 - No separate "extra efficient" mode: this file = the one standing level, every read.

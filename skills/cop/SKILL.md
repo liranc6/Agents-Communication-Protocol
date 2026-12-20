@@ -1,6 +1,6 @@
 ---
 name: cop
-description: Load the COP (compressed communication protocol) rules for terse machine-to-machine text. Use when the user types /cop, asks about COP or token-efficient agent communication, or when writing prompts for subagents, scratch notes, or agent-to-agent messages.
+description: Load the COP (compressed communication protocol) rules for terse machine-to-machine text. ALWAYS use this skill whenever subagents are involved, BEFORE the first one is launched or messaged. Triggers on the words "subagent", "subagents", "sub-agent", "spawn/launch/dispatch agents", "fork", "teammates", whether they come from the user, a task, a plan or another skill, and whenever you are yourself about to use the Agent or Task tool, including when you are a subagent. Also use when the user types /cop, asks about COP or token-efficient agent communication, or when writing scratch notes or agent-to-agent messages.
 ---
 
 # COP
@@ -25,6 +25,55 @@ Write tersely where only machines or agents read the text. Write normal prose fo
 ## Codes
 ACK, WIP, DONE, BLOCK(reason), Q? question, FYI, NI need info, ND need decision, CFM confirm, PTAL review request, TP/TF test pass/fail, VRF verified, UNV unverified.
 Line format: `STATUS|target|result|evidence|next`
+
+## Global shorthand
+Mined from recurring phrases in long agent sessions. Global (cross-session), so it lives here, not in a project `.cop/shorthand.md` (that file stays project-scoped, per reference). Use in T1/T2/T3; expand on first use when the reader is cold; never forward to a T0 human. One code = one meaning; if a project means something else, project `.cop/shorthand.md` wins locally.
+
+State, handoff, turns:
+
+| code | means |
+|---|---|
+| `H5` | handoff line: `path\|binding constraint\|next owner\|date\|falsifier` |
+| `BC` | binding constraint |
+| `NO` | next owner |
+| `FAL` | falsifier |
+| `NA` | next action |
+| `NS` | next step / next line |
+| `NVS` | next valuable step |
+| `CP` | critical path |
+| `SF` | state file |
+| `TKF` | ticket file |
+| `WF` | the whole file |
+| `WSL` | workstream log |
+| `NFT` | no further tool calls |
+| `FTC` | further tool calls |
+| `DR` | dry run |
+| `OCC` | one concrete change |
+
+Repo, git, merge:
+
+| code | means |
+|---|---|
+| `TRP` | target repo |
+| `CB` | current branch |
+| `CH` | current head |
+| `WT` | working tree |
+| `GS` | git status |
+| `CPP` | commit, push, PR |
+| `PRB` | PR body |
+| `MS` | merge script |
+| `MLOG` | merge log |
+
+Agent, docs, org:
+
+| code | means |
+|---|---|
+| `INSTR` | the instruction says |
+| `HS` | the handoff says |
+| `PT` | pointer not truth |
+| `DSS` | docs, sheets, slides |
+
+Do not abbreviate: paths, project or experiment ids, branch names, roles in prose.
 
 ## Full reference
 Read `reference/COP.md` in this skill's directory for the complete rules (peer block, glossary, densifying existing text, measuring) and follow it for the rest of the session.
